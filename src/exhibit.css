@@ -1,0 +1,20 @@
+.showcase{border-block:1px solid var(--line)}
+.exhibit{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);background:var(--panel);align-items:center}
+.exhibitPicture,.exhibitPicture img{width:100%;height:auto;display:block}
+.exhibitCaption{padding:clamp(18px,3vw,50px);min-width:0}
+.exhibitCaption h2{font-size:clamp(2rem,4.2vw,5.3rem);overflow-wrap:anywhere;margin:.18em 0 .35em}
+.exhibitCaption>p:not(.label){color:var(--soft);max-width:39ch}
+.readProject{display:inline-block;margin-top:1.4rem;border-bottom:1px solid currentColor}
+.filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:12px 0}
+.filmstrip button{position:relative;min-width:0;background:none;color:var(--soft);border:0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:12px;text-align:start;padding:5px 0 10px}
+.filmstrip img{width:clamp(32px,5vw,75px);height:auto;flex:none}
+.filmstrip button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.filmstrip button:hover{color:var(--ink)}
+.rasterPreview,.rasterPreview img{display:block;width:100%;height:auto;max-width:100%}
+.rasterPreview img{object-fit:contain}
+.detailPhoto{margin:0}.detailPhoto figcaption{margin-top:10px;text-align:right;font-size:.87rem;color:var(--soft)}
+.detailPhoto+.story{margin-top:24px}
+@keyframes exhibitIn{from{opacity:.64}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.exhibitPicture img{animation:exhibitIn .32s ease-out}.readProject{transition:letter-spacing .24s}.readProject:hover{letter-spacing:.03em}}
+@media(max-width:740px){.exhibit{grid-template-columns:1fr}.exhibitCaption{padding:18px 20px 23px}.exhibitCaption h2{font-size:clamp(2rem,8vw,3.4rem)}.exhibitCaption>p:not(.label){max-width:60ch}.readProject{margin-top:.8rem}}
+@media(max-width:520px){.filmstrip{gap:10px}.filmstrip button{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;font-size:.84rem}.filmstrip img{width:100%;height:auto}.sectionTop{gap:12px}.sectionTop .under{text-align:right}}
