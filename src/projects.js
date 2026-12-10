@@ -5,7 +5,6 @@ import electronics from './img/mock2.png';
 import todo from './img/mock3.png';
 import space from './img/mock4.png';
 import notes from './img/mock5.png';
-import portfolio from './img/mock6.png';
 import gray from './img/mock7.png';
 import tic from './img/mock8.png';
 
@@ -21,8 +20,4 @@ export const projects=[
  {slug:'to-do',stack:["React"],name:'To Do',group:'Tətbiqlər',type:'Tapşırıq siyahısı',image:todo,width:1280,height:720,description:'Gündəlik tapşırıqları siyahıda saxlamaq üçün React tətbiqi.',host:'todo-nijat'},
  {slug:'grayscale',name:'Grayscale',group:'Veb-saytlar',type:'Veb-dizayn şablonu',image:gray,width:1899,height:1080,description:'Monoxrom rəng palitrası üzərində qurulmuş təqdimat saytı.',host:'grayscale-nicatelyv'},
  {slug:'tic-tac-toe',name:'Tic Tac Toe',group:'Oyunlar',type:'Məntiq oyunu',image:tic,width:1920,height:1071,description:'Üç işarəni bir sıraya düzmək üçün klassik X və O brauzer oyunu.',host:'tic-tac-toe-nicatelyv'},
- {slug:'portfolio-i',name:'Portfolio I',group:'Veb-saytlar',type:'Şəxsi portfolio',image:portfolio,width:1920,height:1080,description:'Şəxsi portfoliomun əvvəlki versiyası.',host:'nijataliyev'},
- {slug:'social-network',stack:["MySQL"],name:'Social Network',group:'Tətbiqlər',type:'Sosial şəbəkə',art:'network',description:'Müştəri tətbiqi, API və MySQL verilənlər bazasından ibarət sosial şəbəkə layihəsi.'},
- {slug:'binary-store',stack:["Redux Toolkit"],name:'BinarySchool Store',group:'Tətbiqlər',type:'Tədris layihəsi',art:'store',description:'BinarySchool üçün Redux Toolkit istifadə edərək hazırladığım elektron ticarət tapşırığı.'},
- {slug:'user-management',name:'User Management',group:'Sistemlər',type:'Tədris layihəsi',art:'users',description:'BinarySchool tapşırığı çərçivəsində hazırladığım istifadəçi idarəetmə sistemi.'}
 ];

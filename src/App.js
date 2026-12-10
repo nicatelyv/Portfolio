@@ -7,21 +7,15 @@ import './studio.css';
 import './identity.css';
 import './objects.css';
 import './navigation.css';
-import Showcase from './Showcase';
+import Showcase, {featuredSlugs} from './Showcase';
 import './exhibit.css';
 import MotionSurface from './MotionSurface';
-import ProjectObjects from './ProjectObjects';
+import Art from './Art';
 
-function Art({project:p,priority=false}){
- if(p.image)return <img className="artImage" width={p.width} height={p.height} src={p.image} alt={p.name+' üçün təqdimat görünüşü'} loading={priority?'eager':'lazy'}/>;
- if(p.art==='cards')return <div className="art cards" aria-hidden="true"><i>Q<small>♣</small></i><i>A<small>♦</small></i><i>K<small>♠</small></i></div>;
- if(p.art==='desk')return <div className="art desk" aria-hidden="true"><div className="sheet"><b>iikoDesk</b><span>Menyu kataloqu</span>{['Məhsul','Kateqoriya','Qiymət'].map(x=><div key={x}>{x}<em>━━</em></div>)}</div></div>;
- return <ProjectObjects kind={p.art}/>;
-}
 function Card({p}){return <article><Link className="tile" to={'/projects/'+p.slug}>{p.image?<div className="rasterPreview"><Art project={p}/></div>:<MotionSurface className="thumb"><Art project={p}/></MotionSurface>}<div className="tiletext"><div><p className="label">{p.type}</p><h2>{p.name}</h2></div><span className="plus" aria-hidden="true">+</span></div></Link></article>}
 function Home(){return <><section className="intro"><div><p className="label introLabel"><span/>Fullstack Developer · Bakı</p><h1>Nicat <em>Əliyev.</em></h1></div><p className="blurb">Restoranlar üçün iş alətləri, dostlarla oynamaq üçün brauzer oyunları hazırlayıram.</p></section>
  <Showcase/>
- <div className="sectionTop"><h2>Digər işlər</h2><Link className="under" to="/projects">Bütün layihələr ({projects.length})</Link></div><div className="tiles homeTiles">{projects.slice(1,4).map(p=><Card key={p.slug} p={p}/>)}</div></>}
+ <div className="sectionTop"><h2>Digər işlər</h2><Link className="under" to="/projects">Bütün layihələr ({projects.length})</Link></div><div className="tiles homeTiles">{projects.filter(p=>!featuredSlugs.includes(p.slug)).slice(0,3).map(p=><Card key={p.slug} p={p}/>)}</div></>}
 function Gallery(){const [group,setGroup]=useState('Hamısı');const items=projects.filter(p=>group==='Hamısı'||p.group===group);
  return <><div className="pageTitle"><p className="label">Nicat Əliyev / Portfolio</p><h1>Layihələr<em>.</em></h1></div><div className="filters" aria-label="Layihə kateqoriyaları">{['Hamısı',...new Set(projects.map(p=>p.group))].map(g=><button key={g} aria-pressed={group===g} onClick={()=>setGroup(g)}>{g}</button>)}<span aria-live="polite">{items.length} layihə</span></div><div className="tiles" key={group}>{items.map(p=><Card key={p.slug} p={p}/>)}</div></>}
 function Missing(){return <section className="pageTitle"><h1>Səhifə tapılmadı.</h1><Link className="under" to="/projects">Layihələrə qayıt</Link></section>}
