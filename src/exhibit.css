@@ -30,6 +30,16 @@
 .slideControls{display:flex;align-items:center;gap:16px;margin-top:20px}
 .slideControls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--bg);font:1.6rem/1 Georgia,serif}
 .slideControls span{font: .85rem monospace;color:var(--soft)}
-.filmstrip{grid-template-columns:repeat(5,minmax(0,1fr))}
+.filmstrip{grid-template-columns:repeat(6,minmax(0,1fr))}
 .filmstrip button{min-height:44px;overflow-wrap:anywhere;align-items:center;justify-content:center;text-align:center}
 @media(max-width:620px){.filmstrip{display:flex;flex-wrap:wrap;gap:4px 12px}.filmstrip button{flex:1 1 auto;padding:7px 4px}.exhibitCaption h2{font-size:clamp(1.9rem,7vw,3.2rem)}}
+
+.caseSection dl { margin: 0; }
+.caseSection dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.caseSection dl > div:first-child { padding-top: 0; }
+.caseSection dl > div:last-child { border: 0; padding-bottom: 0; }
+.caseSection dt { font: 600 1.08rem/1.4 "Segoe UI",sans-serif; color: var(--ink); margin: 0 0 5px; }
+.caseSection dd { color: var(--soft); max-width: 64ch; }
+@media (min-width:621px) and (max-width:980px) {
+  .filmstrip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

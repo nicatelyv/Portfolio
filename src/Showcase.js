@@ -3,8 +3,8 @@ import {Link} from 'react-router-dom';
 import {projects} from './projects';
 import Art from './Art';
 
-export const featuredSlugs = ['iikosupport','iikodesk','dominobaku','durak','electronics-store'];
-const slides = featuredSlugs.map(slug => projects.find(project => project.slug === slug));
+const slides = projects.slice(0, 6);
+export const featuredSlugs = slides.map(project => project.slug);
 
 export default function Showcase() {
   const [index, setIndex] = useState(0);
