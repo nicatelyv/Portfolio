@@ -1,7 +1,7 @@
 import React, {useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {projects} from './projects';
-import Art from './Art';
+import ProjectStage from './ProjectStage';
 
 const slides = projects.slice(0, 6);
 export const featuredSlugs = slides.map(project => project.slug);
@@ -29,7 +29,7 @@ export default function Showcase() {
   }}>
     <div className="exhibit">
       <div className="exhibitPicture" onTouchStart={e=>{start.current=e.touches[0]}} onTouchEnd={finishSwipe} onTouchCancel={()=>{start.current=null}}>
-        <Art key={project.slug} project={project} priority/>
+        <ProjectStage project={project}/>
       </div>
       <div className="exhibitCaption">
         <div aria-live="polite" aria-atomic="true">

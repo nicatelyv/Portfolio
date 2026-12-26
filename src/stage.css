@@ -1,0 +1,33 @@
+.projectStage {
+  width:100%;
+  height:100%;
+  position:relative;
+  --studio:#b9aa96;
+  background:radial-gradient(ellipse at 50% 34%,#fff9,transparent 67%),var(--studio);
+}
+.stage-dominobaku,.stage-durak {--studio:#446b5c}
+.stage-nerd {--studio:#a88261}
+.stage-electronics-store {--studio:#96a8bd}
+.stage-iikodesk {--studio:#99ada7}
+.projectStage:has(.model.loaded)::before {
+  content:'';
+  position:absolute;
+  inset:82% 18% 3%;
+  background:radial-gradient(ellipse,#14161550,transparent 68%);
+  filter:blur(4px);
+}
+.model {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.model.loaded {opacity:1;cursor:grab}
+.model:active {cursor:grabbing}
+.modeSwitch {
+  position:absolute;top:12px;right:12px;display:flex;
+  padding:3px;border-radius:30px;background:#151613e6;
+  box-shadow:0 2px 12px #0002;
+}
+.modeSwitch button {
+  border:0;border-radius:24px;padding:6px 12px;background:none;
+  color:white;font-size:.875rem;line-height:1.5;
+}
+.modeSwitch button[aria-pressed=true]{color:#161616;background:#faf9f5}
+@media(max-width:600px){.modeSwitch{top:6px;right:6px}.modeSwitch button{padding:5px 10px}}
+@media(prefers-reduced-motion:no-preference){.model.loaded{transition:opacity .35s ease}}
