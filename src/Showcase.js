@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom';
 import {projects} from './projects';
 import ProjectStage from './ProjectStage';
 
-const slides = projects.slice(0, 6);
+const slides = projects.slice(0, 7);
 export const featuredSlugs = slides.map(project => project.slug);
 
 export default function Showcase() {
@@ -46,7 +46,7 @@ export default function Showcase() {
       </div>
     </div>
     <div className="filmstrip" role="group" aria-label="Layihəni seç">
-      {slides.map((p,i)=><button type="button" key={p.slug} aria-pressed={i===index} onClick={()=>setIndex(i)}>{p.name}</button>)}
+      {slides.map((p,i)=><button type="button" key={p.slug} aria-pressed={i===index} onClick={()=>setIndex(i)}>{p.slug==='herera'?'HerEra':p.name}</button>)}
     </div>
   </section>;
 }

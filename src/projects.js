@@ -1,3 +1,4 @@
+import herera from './img/herera.png';
 import nerd from './img/nerd.png';
 import cover from './img/iiko-cover.jpg';
 import domino from './img/domino-preview.jpg';
@@ -43,6 +44,14 @@ export const projects = [
       }
     ],
     note: 'Daxili panelə giriş üçün hesab tələb olunur. Üz qabığı layihə üçün hazırlanmış illüstrasiyadır.'
+  },
+  {
+    slug: 'herera', name: 'HerEra Collections', group: 'Veb-saytlar',
+    type: 'Geyim və aksesuar mağazası',
+    image: herera, width: 1440, height: 810, url: 'https://hererabaku.pages.dev/',
+    description: 'Geyim, çanta və aksesuarlar üçün onlayn mağaza. Alıcılar kataloqda məhsul və kateqoriya üzrə axtarış edə, bəyəndiklərini yadda saxlaya və sifarişlərinə baxa bilirlər.',
+    features: ['Məhsul kataloqu', 'Axtarış', 'Seçilmişlər', 'Səbət', 'Sifarişlər'],
+    stack: ['Next.js', 'React', 'Cloudflare Pages']
   },
  {slug:'iikodesk',stack:["React","Express","PostgreSQL"],name:'iikoDesk',group:'Sistemlər',type:'Restoran əməliyyatları',art:'desk',description:'Restoran əməkdaşları üçün iş masası. Menyu kataloqları, qaimələr və iiko serverləri ilə bağlı əməliyyatlar eyni paneldə toplanır.',features:['Menyu idxalı','Qaimələr','iiko serverləri'],url:'https://iikodesk.onrender.com/'},
  {slug:'dominobaku',stack:["React"],name:'Domino Baku',group:'Oyunlar',type:'Çoxoyunçulu brauzer oyunu',image:domino,width:1200,height:630,description:'Klassik 101 və Telefon 365 dominonu brauzerə gətirən oyun. Dostlarını otağa dəvət et və ya kompüterlə oyna.',features:['Klassik 101','Telefon 365','Oyun otaqları'],host:'dominobaku'},
