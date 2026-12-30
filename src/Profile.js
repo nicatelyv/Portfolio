@@ -64,8 +64,10 @@ export function Biography() {
     <section className="story">
       <h2>Fullstack Developer</h2>
       <div>
-        <p>İşə istifadəçinin nə etmək istədiyini anlamaqla başlayıram. Məsələn, alıcı rəng və ölçü seçəndə həmin variantın stokda olub-olmadığını dərhal görməlidir. Bunun üçün həm interfeysi, həm də məlumatların necə sorğulanacağını düşünürəm.</p>
-        <p className="personalNote">Koddan kənarda kitab oxumağı, gəzməyi və oyun oynamağı sevirəm.</p>
+        <p>Mənim üçün yaxşı proqram istifadəçinin işini sadələşdirir və arxa planda etibarlı işləyir. Buna görə layihəyə əvvəlcə insanların hansı işi görmək istədiyini anlamaqla başlayıram. Sonra həmin ehtiyacı aydın interfeysə, düşünülmüş məlumat axınına və dayanıqlı funksiyalara çevirirəm.</p>
+        <p>iikoSupport-da müraciətlərin, filialların və real vaxt yazışmalarının vahid platformada işləməsinə fokuslandım. iikoDesk və Arcgear kimi layihələrdə isə kataloq, məhsul seçimi və alış təcrübəsinin rahat qurulması üzərində işlədim. Oyun layihələrim mənə qarşılıqlı əlaqəni sürətli, anlaşılan və əyləncəli etməyi öyrədir.</p>
+        <p>İş prosesində interfeys, server və məlumat bazasını ayrı-ayrı hissələr kimi yox, bir məhsulun əlaqəli tərəfləri kimi düşünürəm. Məqsədim istifadəsi rahat, texniki baxımdan səliqəli və real ehtiyaca cavab verən rəqəmsal məhsullar yaratmaqdır.</p>
+        <p className="personalNote">Yeni texnologiyaları sınamaq, şəhərdə gəzmək və oyun oynamaq boş vaxtımın sevdiyim hissələridir.</p>
       </div>
     </section>
     <Skills/>

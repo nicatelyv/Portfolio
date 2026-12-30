@@ -49,3 +49,24 @@
  .expertise h2 {margin-bottom:28px}
  .expertise h2 em {display:inline}
 }
+
+/* Refined editorial rhythm and tactile project controls */
+.profileHero {position:relative}
+.profileCopy h1 {text-wrap:balance}
+.profileCopy .introLabel {display:flex;align-items:center;gap:10px}
+.introLabel span {width:8px;height:8px;border-radius:50%;background:#7f9f72;box-shadow:0 0 0 5px color-mix(in srgb,#7f9f72 16%,transparent)}
+.profilePhoto {isolation:isolate}
+.profilePhoto:after {content:'BAKU · AZ';position:absolute;right:18px;bottom:16px;padding:8px 11px;background:rgba(20,20,19,.72);color:#fff;font:10px/1 monospace;letter-spacing:.16em}
+.profileBar a,.profileActions a,.expertise summary {transition:opacity .2s ease,transform .25s ease}
+.profileBar a:hover {opacity:.65}
+.profileActions .action:hover {transform:translateY(-2px)}
+.expertise details {transition:padding .25s ease}
+.expertise details[open] {padding-block:24px}
+.expertise summary:focus-visible,.profileActions a:focus-visible {outline:2px solid currentColor;outline-offset:5px}
+.story {align-items:start}
+.story h2 {position:sticky;top:100px}
+.story > div p {max-width:62ch;line-height:1.8}
+.story > div p + p {margin-top:20px}
+.story .personalNote {border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+@media(max-width:760px){.story h2{position:static}.profilePhoto:after{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.profilePhoto img{animation:none}}
