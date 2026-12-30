@@ -1,3 +1,4 @@
+import arcgear from './img/arcgear.png';
 import herera from './img/herera.png';
 import nerd from './img/nerd.png';
 import cover from './img/iiko-cover.jpg';
@@ -9,6 +10,17 @@ import space from './img/mock4.png';
 import notes from './img/mock5.png';
 import gray from './img/mock7.png';
 import tic from './img/mock8.png';
+
+const storeTools = {
+  title: 'Texnologiyalar və alətlər',
+  items: [
+    ['İnterfeys', 'Next.js 15 və React 19 ilə mağaza və idarəetmə paneli hazırladım. TypeScript məhsul, stok və sifariş məlumatlarının strukturunu yoxlayır.'],
+    ['Dizayn', 'Tailwind CSS və xüsusi CSS üslubları ilə mobil və geniş ekran görünüşlərini qurdum. İnterfeysdə Lucide ikonlarından istifadə etdim.'],
+    ['Server və məlumatlar', 'Canlı mağazada API sorğularını Supabase Edge Functions emal edir. PostgreSQL kataloq, məhsul variantları və sifarişlər arasındakı əlaqələri saxlayır.'],
+    ['Məhsul şəkilləri', 'Brauzer fotoların ölçüsünü yükləməzdən əvvəl azaldır. Şəkillər Supabase Storage-da saxlanılır.'],
+    ['İnkişaf və yayım', 'Yerli mühitdə NestJS, Prisma və Docker ilə işlədim. pnpm və Turborepo tətbiqlərin və ortaq paketlərin yığılmasını idarə edir. Veb-sayt Cloudflare Pages-də yayımlanır.']
+  ]
+};
 
 export const projects = [
   {
@@ -46,12 +58,42 @@ export const projects = [
     note: 'Daxili panelə giriş üçün hesab tələb olunur. Üz qabığı layihə üçün hazırlanmış illüstrasiyadır.'
   },
   {
+    slug: 'arcgear', name: 'Arc Gear', group: 'Veb-saytlar',
+    type: 'Kompüter və oyun aksesuarları',
+    image: arcgear, width: 1440, height: 810, url: 'https://arcgear.pages.dev/',
+    description: 'İş və oyun üçün klaviatura, siçan, qulaqlıq və digər aksesuarların satıldığı onlayn mağaza. Alıcı modelə, qiymətə və stok vəziyyətinə görə uyğun məhsulu tapa bilir.',
+    sections: [
+      {
+        title: 'Mağaza necə işləyir',
+        items: [
+          ['Məhsul seçimi', 'Kataloqda kateqoriyaya uyğun filtrlər görünür. Alıcı bir neçə şərt seçəndə sistem onların hamısına uyğun gələn konkret məhsul variantını axtarır.'],
+          ['Model və stok', 'Eyni aksesuarın fərqli rəng və modelləri üçün ayrıca foto, qiymət və stok təyin etmək olur. Məsələn, seçilən rəng stokda bitibsə, başqa rəngin mövcudluğu həmin variantı satışda göstərmir.'],
+          ['Səbət və sifariş', 'Alıcı məhsulu seçilmişlərə əlavə edə və ya səbətə ata bilir. Sifariş zamanı server yekun məbləği hesablayır və məhsulu stokdan ayırır. Ləğv edilən sifarişin sayı stoka qaytarılır.'],
+          ['İdarəetmə paneli', 'Mağaza sahibi məhsul variantlarını, kateqoriyaları və qalıqları yeniləyir. Sifariş tarixçəsində statusun nə vaxt və kim tərəfindən dəyişdirildiyini görə bilir.'],
+          ['İnterfeys', 'Tünd fonda yaşıl vurğular kataloqa və əsas düymələrə diqqət çəkir. Saytda açıq rejim və Azərbaycan, ingilis, rus dilləri arasında seçim var.']
+        ]
+      },
+      storeTools
+    ]
+  },
+  {
     slug: 'herera', name: 'HerEra Collections', group: 'Veb-saytlar',
     type: 'Geyim və aksesuar mağazası',
     image: herera, width: 1440, height: 810, url: 'https://hererabaku.pages.dev/',
-    description: 'Geyim, çanta və aksesuarlar üçün onlayn mağaza. Alıcılar kataloqda məhsul və kateqoriya üzrə axtarış edə, bəyəndiklərini yadda saxlaya və sifarişlərinə baxa bilirlər.',
-    features: ['Məhsul kataloqu', 'Axtarış', 'Seçilmişlər', 'Səbət', 'Sifarişlər'],
-    stack: ['Next.js', 'React', 'Cloudflare Pages']
+    description: 'Geyim, çanta və aksesuar kolleksiyalarını bir araya gətirən onlayn mağaza. Alıcı rəng və ölçü seçə, uyğun variantın fotolarına baxa və sifarişini izləyə bilir.',
+    sections: [
+      {
+        title: 'Kolleksiyadan sifarişə',
+        items: [
+          ['Vitrin və kataloq', 'Ana səhifədə iri məhsul fotoları kolleksiyaları təqdim edir. Alıcı axtarışdan və ya kateqoriya menyusundan istifadə edərək istədiyi məhsula keçir.'],
+          ['Rəng və ölçü', 'Hər variantın öz fotoqalereyası, qiyməti və stok məlumatı var. Ölçü və rəng birlikdə seçiləndə kataloq həmin kombinasiyaya uyğun nəticələri göstərir.'],
+          ['Seçilmişlər və səbət', 'Bəyənilən məhsulları sonradan baxmaq üçün saxlamaq olur. Alıcı seçdiyi variantı səbətə əlavə edir və çatdırılma zamanı ödənişlə sifariş verir.'],
+          ['Sifariş tarixçəsi', 'Alıcı şəxsi hesabında sifarişlərinin vəziyyətini izləyir. Mağaza sahibi ayrıca paneldən məhsul fotolarını, qiymətləri, stokları və sifariş statuslarını idarə edir.'],
+          ['Dil və görünüş', 'Kataloq Azərbaycan, ingilis və rus dillərini dəstəkləyir. Telefonda və kompüterdə açıq və tünd görünüş arasında keçid etmək olur.']
+        ]
+      },
+      storeTools
+    ]
   },
  {slug:'iikodesk',stack:["React","Express","PostgreSQL"],name:'iikoDesk',group:'Sistemlər',type:'Restoran əməliyyatları',art:'desk',description:'Restoran əməkdaşları üçün iş masası. Menyu kataloqları, qaimələr və iiko serverləri ilə bağlı əməliyyatlar eyni paneldə toplanır.',features:['Menyu idxalı','Qaimələr','iiko serverləri'],url:'https://iikodesk.onrender.com/'},
  {slug:'dominobaku',stack:["React"],name:'Domino Baku',group:'Oyunlar',type:'Çoxoyunçulu brauzer oyunu',image:domino,width:1200,height:630,description:'Klassik 101 və Telefon 365 dominonu brauzerə gətirən oyun. Dostlarını otağa dəvət et və ya kompüterlə oyna.',features:['Klassik 101','Telefon 365','Oyun otaqları'],host:'dominobaku'},

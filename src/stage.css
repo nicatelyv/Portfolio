@@ -31,3 +31,5 @@
 .modeSwitch button[aria-pressed=true]{color:#161616;background:#faf9f5}
 @media(max-width:600px){.modeSwitch{top:6px;right:6px}.modeSwitch button{padding:5px 10px}}
 @media(prefers-reduced-motion:no-preference){.model.loaded{transition:opacity .35s ease}}
+
+.stage-arcgear {--studio:#818e92}

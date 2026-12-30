@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom';
 import {projects} from './projects';
 import ProjectStage from './ProjectStage';
 
-const slides = projects.slice(0, 7);
+const slides = projects.slice(0, 8);
 export const featuredSlugs = slides.map(project => project.slug);
 
 export default function Showcase() {
