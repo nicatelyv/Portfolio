@@ -1,0 +1,51 @@
+.profileHero {
+  display:grid;
+  grid-template-columns: 1fr 46%;
+  grid-template-rows:1fr auto;
+  align-items:center;
+  gap:36px 6%;
+  min-height:calc(100svh - 83px);
+  padding-top:clamp(32px,5vh,70px);
+}
+.profileCopy {padding-left:4%}
+.profileCopy h1 {font-size:clamp(6rem,min(11vw,17vh),12rem);line-height:.88;letter-spacing:-.08em;margin:30px 0}
+.personalBio {max-width:42ch;font-size:clamp(1rem,1.35vw,1.3rem);color:var(--soft);line-height:1.55}
+.profileActions,.profileBar {display:flex;align-items:center;gap:26px}
+.profileActions {margin-top:28px}
+.profileActions .action {margin:0;padding:13px 26px}
+.profilePhoto {height:clamp(470px,70svh,860px);overflow:hidden;background:var(--panel);position:relative}
+.profilePhoto img {width:100%;height:100%;object-fit:cover;object-position:51% 36%;display:block}
+.profileBar {grid-column:1/-1;border-block:1px solid var(--line);padding:19px 0;font-size:.95rem}
+.localTime {margin-right:auto;font:.86rem monospace;color:var(--soft)}
+.profileBar a:hover {text-decoration:underline}
+.expertise {padding:clamp(54px,8vw,120px) 0;display:grid;grid-template-columns:1fr 1.35fr;gap:6%}
+.expertise h2,.selectedTitle {font-size:clamp(2.6rem,4.7vw,5.2rem);line-height:1.06;letter-spacing:-.065em;font-weight:500}
+.expertise h2 em {display:block}
+.expertise details {border-bottom:1px solid var(--line);padding:18px 0}
+.expertise details:first-child {border-top:1px solid var(--line)}
+.expertise summary {display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;font-size:clamp(1.25rem,2vw,2rem);letter-spacing:-.04em}
+.expertise summary::-webkit-details-marker {display:none}
+.expertise summary:after {content:'+';font-weight:300}
+.expertise details[open] summary:after {content:'−'}
+.expertise p {margin-top:14px;max-width:54ch}
+.expertise .toolset,.story .personalNote {color:var(--soft);font-size:1rem;margin-top:18px}
+.selectedTitle {margin-bottom:32px}
+@media(prefers-reduced-motion:no-preference){
+ .profilePhoto img {animation:breathe 18s ease-in-out infinite alternate}
+ @keyframes breathe {to{transform:scale(1.045)}}
+ .expertise details[open] p {animation:enterPage .3s ease-out}
+}
+@media(max-width:760px){
+ .profileHero {grid-template-columns:1fr;gap:26px;min-height:calc(100svh - 68px);padding-top:32px}
+ .profileCopy {padding:0}
+ .profileCopy h1 {font-size:clamp(3.3rem,13vw,6rem);margin:20px 0}
+ .profileCopy br {display:none}
+ .profileCopy h1 em {margin-left:.19em}
+ .profileActions {margin-top:20px}
+ .profilePhoto {height:clamp(320px,49svh,580px)}
+ .profileBar {gap:16px;font-size:.875rem}
+ .localTime {font-size:.77rem}
+ .expertise {display:block}
+ .expertise h2 {margin-bottom:28px}
+ .expertise h2 em {display:inline}
+}
