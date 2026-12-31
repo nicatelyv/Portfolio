@@ -65,7 +65,7 @@ export function Biography() {
       <h2>Fullstack Developer</h2>
       <div>
         <p>Mən Nicat Əliyevəm, Bakıda yaşayan Fullstack Developer. İstifadəçinin işini asanlaşdıran veb məhsullar hazırlayıram. Layihənin əvvəlində ehtiyacı və istifadə ssenarisini aydınlaşdırıram, sonra interfeysdən API və verilənlər bazasına qədər bütöv həlli qururam.</p>
-        <p>iikoSupport layihəsində restoran əməkdaşlarının müraciət, filial və real vaxt yazışmalarını bir yerdə idarə edə bilməsi üçün platforma hazırladım. iikoDesk-də menyu və sifariş axını, Arcgear və HerEra layihələrində isə məhsul təqdimatı və onlayn alış təcrübəsi üzərində işlədim. Domino, Nerd və Durak kimi oyunlarda brauzer daxilində rahat və sürətli qarşılıqlı əlaqə qurdum.</p>
+        <p>Kommersiya layihələrində məhsul təqdimatı və onlayn alış təcrübəsi, oyun layihələrində isə brauzer daxilində rahat və sürətli qarşılıqlı əlaqə üzərində işlədim. Fərqli layihələr mənə həm gündəlik iş axınlarını, həm də əyləncəli istifadəçi təcrübələrini düşünülmüş şəkildə qurmağı öyrədib.</p>
         <p>React və Node.js ekosistemində interfeys, server məntiqi və verilənlər bazası ilə işləyirəm. Hər hissənin məhsulun bütöv təcrübəsinə necə təsir etdiyini nəzərə alıram. Mənim üçün nəticə həm istifadəsi rahat, həm də gündəlik işdə etibar edilə bilən məhsuldur.</p>
         <p className="personalNote">Yeni texnologiyaları sınamaq, şəhərdə gəzmək və oyun oynamaq boş vaxtımın sevdiyim hissələridir.</p>
       </div>
