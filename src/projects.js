@@ -96,9 +96,9 @@ export const projects = [
     ]
   },
  {slug:'iikodesk',stack:["React","Express","PostgreSQL"],name:'iikoDesk',group:'Sistemlər',type:'Restoran əməliyyatları',art:'desk',description:'Restoran əməkdaşları üçün iş masası. Menyu kataloqları, qaimələr və iiko serverləri ilə bağlı əməliyyatlar eyni paneldə toplanır.',features:['Menyu idxalı','Qaimələr','iiko serverləri'],url:'https://iikodesk.onrender.com/'},
- {slug:'dominobaku',stack:["React"],name:'Domino Baku',group:'Oyunlar',type:'Çoxoyunçulu brauzer oyunu',image:domino,width:1200,height:630,description:'Klassik 101 və Telefon 365 dominonu brauzerə gətirən oyun. Dostlarını otağa dəvət et və ya kompüterlə oyna.',features:['Klassik 101','Telefon 365','Oyun otaqları'],host:'dominobaku'},
+ {slug:'dominobaku',stack:["React"],name:'Domino',group:'Oyunlar',type:'Çoxoyunçulu brauzer oyunu',image:domino,width:1200,height:630,description:'Klassik 101 və Telefon 365 dominonu brauzerə gətirən oyun. Dostlarını otağa dəvət et və ya kompüterlə oyna.',features:['Klassik 101','Telefon 365','Oyun otaqları'],host:'dominobaku'},
   {
-    slug: 'nerd', name: 'Nərd Bakı', group: 'Oyunlar', type: 'Azərbaycan uzun nərdi',
+    slug: 'nerd', name: 'Nərd', group: 'Oyunlar', type: 'Azərbaycan uzun nərdi',
     image: nerd, width: 1440, height: 810, host: 'nerdbaku',
     description: 'Kompüterlə məşq et və ya dostunu iki nəfərlik onlayn otağa dəvət et. Masada hər iki yer tutulanda dəvət linki oyunu canlı izləməyə imkan verir.',
     features: ['Kompüterlə oyun', 'İki nəfərlik otaq', 'Canlı tamaşa', 'Oyuna qayıdış'],

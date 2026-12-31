@@ -1,0 +1,36 @@
+import {projects as original} from './projects';
+
+export const language=['az','en','ru'].find(l=>l===localStorage.getItem('language'))||'az';
+document.documentElement.lang=language;
+export const t=(az,en,ru)=>({az,en,ru})[language];
+export const nav=[['/',t('Ana səhifə','Home','Главная')],['/projects',t('Layihələr','Projects','Проекты')],['/about',t('Haqqımda','About','Обо мне')],['/contact',t('Əlaqə','Contact','Контакты')]];
+export const contact=t('Əlaqə saxla','Get in touch','Связаться');
+export const person=t('Nicat Əliyev','Nijat Aliyev','Ниджат Алиев');
+export const live=p=>p.url||'https://'+p.host+'.vercel.app/';
+const cases={
+ iikosupport:['Restaurant support','Поддержка ресторанов','Staff submit requests and follow their progress. Agents assign tickets by branch, chat in real time and export reports.','Сотрудники отслеживают заявки. Поддержка распределяет их по филиалам, отвечает в чате и выгружает отчёты.','Müraciətin kimdə olduğunu görmək üçün sorğuda statusu, məsul şəxsi və yazışmanı birləşdirdim.','Each ticket keeps its owner, status and conversation together.','Статус, исполнитель и переписка собраны в одной заявке.'],
+ arcgear:['Gaming accessories','Игровые аксессуары','A shop for keyboards, mice and headsets with model, price and availability filters.','Магазин клавиатур, мышей и гарнитур с фильтрами по модели, цене и наличию.','Filtrləri məhsul variantına tətbiq etdim. Seçilmiş rəng bitibsə, başqa rəngin qalığı alıcını çaşdırmır.','Filters match an exact variant so another colour cannot make a sold-out option appear available.','Фильтры учитывают остаток конкретного цвета и модели.'],
+ herera:['Fashion store','Магазин одежды','A fashion catalogue with saved items, checkout and order tracking.','Каталог одежды с избранным, оформлением и отслеживанием заказов.','Rəng və ölçünü bir variant kimi saxladım. Seçim dəyişəndə şəkillər, qiymət və qalıq birlikdə yenilənir.','Each size and colour pair has its own photos, price and stock.','Для каждого сочетания цвета и размера предусмотрены свои фото, цена и остаток.'],
+ iikodesk:['Restaurant operations','Управление рестораном','A workspace for menus, invoices and server operations.','Рабочее пространство для меню, накладных и серверов.','Menyu idxalı ilə qaimələri eyni paneldə topladım ki, əməkdaş iş zamanı pəncərələr arasında keçid etməsin.','Menu imports and invoices share one workspace.','Импорт меню и накладные доступны в одной панели.'],
+ dominobaku:['Multiplayer dominoes','Сетевое домино','Play Classic 101 or Telephone 365 in your browser.','Классическое домино 101 и Телефон 365 в браузере.','Dostunu gözləyərkən kompüterlə oynamaq, birlikdə oynamaq üçün isə otaq yaratmaq olur.','Players can practise against the computer or invite friends to a room.','Можно сыграть с компьютером или пригласить друзей за стол.'],
+ nerd:['Long backgammon','Длинные нарды','Play against the computer or invite a friend to a private table.','Игра с компьютером или другом за отдельным столом.','İki yer də tutulanda eyni dəvət linki yeni gələnə oyunu izləmək imkanı verir.','Once both seats are taken, the same invitation lets visitors spectate.','Когда оба места заняты, по той же ссылке можно наблюдать за партией.'],
+ durak:['Card game','Карточная игра','Play Durak directly in the browser.','Игра в дурака прямо в браузере.','Kart oyununu vebə uyğunlaşdırdım ki, oyuna başlamaq üçün ayrıca tətbiq yükləmək lazım olmasın.','A link opens the game without an installation.','По ссылке можно начать партию без установки приложения.'],
+ 'electronics-store':['Electronics retail','Магазин электроники','An online catalogue of electronics.','Онлайн-каталог электроники.','Önə çıxan məhsulu böyük fotoda göstərdim, digər modellərə keçidi isə vitrinin yuxarısında saxladım.','The featured device takes centre stage with catalogue navigation above it.','В центре витрины крупное фото устройства, над ним навигация по каталогу.'],
+ 'swiss-delight':['Confectionery','Кондитерская','A photographic catalogue of chocolates and cakes.','Фотокаталог шоколада и тортов.','Şirniyyatları müqayisə etmək üçün fotoları eyni ölçüdə, ad və qiymətləri isə bir xətt üzrə düzdüm.','Aligned photos and prices make the selection easy to compare.','Фотографии и цены выровнены для удобного сравнения.'],
+ 'tic-tac-toe':['Strategy game','Логическая игра','Line up three matching marks to win.','Соберите три знака в ряд.','Qalibin adını və yenidən oynamaq düyməsini lövhənin üstündə göstərdim.','The result and replay control appear above the final board.','Результат и кнопка новой партии появляются над полем.'],
+ 'idea-pad':['Notebook','Заметки','Capture everyday ideas in React and Redux.','Заметки на React и Redux.','Qeydi redaktə etmək və silmək üçün düymələri hər qeydin yanında yerləşdirdim.','Each note has its own edit and delete controls.','Редактирование и удаление доступны рядом с каждой заметкой.'],
+ 'to-do':['Task manager','Список дел','A React app for everyday tasks.','Приложение для повседневных задач на React.','Yeni tapşırığı siyahının üstündən əlavə etmək olur. Yazarkən əvvəlki işlər də görünür.','The input stays above the list so existing tasks remain visible.','Поле ввода над списком позволяет видеть предыдущие задачи.'],
+ grayscale:['Landing page','Промосайт','A monochrome landing page.','Монохромная страница.','Dağ mənzərəsinin üzərində başlığın oxunması üçün fotonu tündləşdirdim.','A darkened landscape keeps the heading legible.','Затемнение пейзажа помогает прочитать заголовок.'],
+ 'space-tourism':['Interactive travel','Космические путешествия','Explore destinations, crew and technology in React.','Направления, экипаж и технологии в приложении на React.','Hər istiqamətdə məsafəni və səyahət müddətini eyni yerdə göstərdim ki, onları müqayisə etmək asan olsun.','Distance and travel time stay in place as destinations change.','Расстояние и время пути остаются на одном месте при смене направления.']
+};
+const stores=['React','TypeScript','Next.js','PostgreSQL','Supabase','Tailwind CSS','NestJS','Prisma','Docker'];
+const stacks={arcgear:stores,herera:stores,iikosupport:['React','Vite','Node.js','Express','MongoDB','Socket.IO','SCSS','JWT','Google','i18next','ExcelJS']};
+const groups={'Oyunlar':['Games','Игры'],'Veb-saytlar':['Websites','Сайты'],'Sistemlər':['Systems','Системы'],'Tətbiqlər':['Apps','Приложения']};
+export const projects=original.map(p=>{
+ const [en,ru,eng,rus,...solution]=cases[p.slug];
+ const az=language==='az';
+ return {...p,name:p.slug==='nerd'?t('Nərd','Backgammon','Нарды'):p.name,stack:stacks[p.slug]||p.stack||[],
+ group:t(p.group,...groups[p.group]),type:t(p.type,en,ru),description:t(p.description,eng,rus),solution:t(...solution),
+ sections:az?p.sections:null,features:az?p.features:null,note:p.note&&t(p.note,'Account required. The cover is an illustration.','Для входа нужен аккаунт. На обложке иллюстрация.')};
+});
+export const featured=projects.filter(p=>!['iikosupport','iikodesk','herera'].includes(p.slug)).slice(0,6);

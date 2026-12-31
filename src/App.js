@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {BrowserRouter,Navigate,Link,Routes,Route,useLocation,useParams} from 'react-router-dom';
-import {projects} from './projects';
+import {projects,t,nav,contact,person,live} from './language';
+import {Form,Device,Preview} from './Tools';
 import PortfolioHeader from './PortfolioHeader';
 
 import './studio.css';
@@ -9,30 +10,47 @@ import './objects.css';
 import './navigation.css';
 import Showcase, {featuredSlugs} from './Showcase';
 import './exhibit.css';
-import MotionSurface from './MotionSurface';
-import Art from './Art';
-import {Introduction, Skills, Biography} from './Profile';
 
-function Card({p}){return <article><Link className="tile" to={'/projects/'+p.slug}>{p.image?<div className="rasterPreview"><Art project={p}/></div>:<MotionSurface className="thumb"><Art project={p}/></MotionSurface>}<div className="tiletext"><div><p className="label">{p.type}</p><h2>{p.name}</h2></div><span className="plus" aria-hidden="true">+</span></div></Link></article>}
-function Home(){return <><Introduction/><Skills/><h2 className="selectedTitle">Seçilmiş <em>işlər.</em></h2> <Showcase/>
- <div className="sectionTop"><h2>Digər işlər</h2><Link className="under" to="/projects">Bütün layihələr ({projects.length})</Link></div><div className="tiles homeTiles">{projects.filter(p=>!featuredSlugs.includes(p.slug)).slice(0,3).map(p=><Card key={p.slug} p={p}/>)}</div></>}
-function Gallery(){const [group,setGroup]=useState('Hamısı');const items=projects.filter(p=>group==='Hamısı'||p.group===group);
- return <><div className="pageTitle"><p className="label">Nicat Əliyev / Portfolio</p><h1>Layihələr<em>.</em></h1></div><div className="filters" aria-label="Layihə kateqoriyaları">{['Hamısı',...new Set(projects.map(p=>p.group))].map(g=><button key={g} aria-pressed={group===g} onClick={()=>setGroup(g)}>{g}</button>)}<span aria-live="polite">{items.length} layihə</span></div><div className="tiles" key={group}>{items.map(p=><Card key={p.slug} p={p}/>)}</div></>}
-function Missing(){return <section className="pageTitle"><h1>Səhifə tapılmadı.</h1><Link className="under" to="/projects">Layihələrə qayıt</Link></section>}
+import Art from './Art';
+import {Introduction,Biography} from './Profile';
+import './edition.css';
+
+function Card({p}){
+ const [hover,set]=useState(false);
+ useEffect(()=>{if(hover!==1)return;const timer=setTimeout(()=>set(2),550);return ()=>clearTimeout(timer)},[hover]);
+ return <article onPointerEnter={e=>{if(e.pointerType==='mouse')set(1)}} onPointerLeave={()=>set(false)}>
+ <Link className="tile" to={'/projects/'+p.slug}><div className="rasterPreview"><Art project={p}/>
+ {hover===2&&<iframe title={p.name} tabIndex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={live(p)}/>}</div>
+ <div className="tiletext"><div><p className="label">{p.type}</p><h2>{p.name}</h2></div><span className="plus">↗</span></div></Link><Preview p={p}/></article>
+}
+function Home(){return <><Introduction/><h2 className="selectedTitle">{t('Seçilmiş işlər','Selected work','Избранное')}.</h2><Showcase/>
+ <div className="sectionTop"><h2>{t('Digər işlər','More work','Другие работы')}</h2><Link className="under" to="/projects">{nav[1][1]} ({projects.length}) ↗</Link></div><div className="tiles homeTiles">{projects.filter(p=>!featuredSlugs.includes(p.slug)&&!['herera','iikosupport','iikodesk','space-tourism'].includes(p.slug)).slice(0,3).map(p=><Card key={p.slug} p={p}/>)}</div></>}
+function Gallery(){
+ const all=t('Hamısı','All','Все');
+ const [group,set]=useState(all),[list,view]=useState(false);
+ const tech=new URLSearchParams(useLocation().search).get('tech');
+ const items=projects.filter(p=>(!tech||p.stack.includes(tech))&&(group===all||p.group===group));
+ return <><div className="pageTitle"><p className="label">{person} / Portfolio</p><h1>{nav[1][1]}.</h1></div>
+ <div className="filters">{tech&&<Link className="under" to="/projects">{tech} ×</Link>}{[all,...new Set(projects.map(p=>p.group))].map(g=><button key={g} aria-pressed={group===g} onClick={()=>set(g)}>{g}</button>)}
+ <span aria-live="polite">{items.length}</span><button onClick={()=>view(!list)}>{list?t('▦ Kartlar','▦ Grid','▦ Сетка'):t('☰ Siyahı','☰ List','☰ Список')}</button></div>
+ <div className={list?'tiles rows':'tiles'} key={group}>{items.map(p=><Card key={p.slug} p={p}/>)}</div></>
+}
+function Missing(){return <section className="missing"><em>404</em><h1>{t('Səhifə tapılmadı','Page not found','Страница не найдена')}</h1><Link className="action" to="/">← {nav[0][1]}</Link></section>}
 function Detail(){const {slug}=useParams();const idx=projects.findIndex(p=>p.slug===slug);if(idx<0)return <Missing/>;const p=projects[idx],next=projects[(idx+1)%projects.length];
- return <><div className="pageTitle detailTitle"><Link className="label under" to="/projects">Layihələr</Link><h1>{p.name}<em>.</em></h1><p className="label">{p.type}</p></div>{p.image?<figure className="detailPhoto"><a className="rasterPreview" href={p.image} target="_blank" rel="noreferrer" aria-label={p.name+' şəklini tam ölçüdə aç'}><Art project={p} priority/></a><figcaption><a className="under" href={p.image} target="_blank" rel="noreferrer">Tam ölçüdə bax</a></figcaption></figure>:<div className="detailArt"><Art project={p} priority/></div>}<section className="story"><h2>Layihə haqqında</h2><div><p>{p.description}</p>{p.features&&<ul className="tags">{p.features.map(s=><li key={s}>{s}</li>)}</ul>}{p.stack&&<div className="projectStack"><h3 className="label">Texnologiyalar</h3><ul className="tags">{p.stack.map(t=><li key={t}>{t}</li>)}</ul></div>}{p.note&&<small>{p.note}</small>}{(p.url||p.host)&&<a className="action" href={p.url||'https://'+p.host+'.vercel.app/'} target="_blank" rel="noreferrer">Canlı layihəni aç</a>}</div></section>{p.sections?.map(section => (
+ return <><div className="pageTitle detailTitle"><Link className="label under" to="/projects">{nav[1][1]}</Link><h1>{p.name}<em>.</em></h1><p className="label">{p.type}</p><Preview p={p}/></div><Device p={p}/>{p.image&&<a className="under" href={p.image} target="_blank" rel="noreferrer">{t('Tam ölçü','Full image','Полный размер')} ↗</a>}<section className="story"><h2>{t('Layihə haqqında','Case study','О проекте')}</h2><div><p>{p.description}</p><h3>{t('Həll','Approach','Решение')}</h3><p>{p.solution}</p>{p.features&&<ul className="tags">{p.features.map(s=><li key={s}>{s}</li>)}</ul>}{p.stack.length>0&&<div className="projectStack"><h3 className="label">{t('Texnologiyalar','Tools','Технологии')}</h3><ul className="tags">{p.stack.map(t=><li key={t}>{t}</li>)}</ul></div>}{p.note&&<small>{p.note}</small>}{(p.url||p.host)&&<a className="action" href={p.url||'https://'+p.host+'.vercel.app/'} target="_blank" rel="noreferrer">{t('Canlı layihəni aç','Visit site','Открыть сайт')} ↗</a>}</div></section>{p.sections?.map(section => (
     <section className="story caseSection" key={section.title}>
       <h2>{section.title}</h2>
       <dl>{section.items.map(([label,value]) => (
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
       ))}</dl>
     </section>
-  ))}<Link className="next" to={'/projects/'+next.slug}><span className="label">Növbəti layihə</span><strong>{next.name}</strong></Link></>}
-function Contact(){return <><div className="pageTitle"><p className="label">Bakı, Azərbaycan</p><h1>Əlaqə<em>.</em></h1></div><div className="contactList">{[['E-poçt','nicateliyevv03@gmail.com','mailto:nicateliyevv03@gmail.com'],['LinkedIn','Nicat Əliyev','https://www.linkedin.com/in/nicatelyv/'],['WhatsApp','+994 70 500 20 45','https://wa.me/994705002045']].map(([name,title,url])=><a href={url} key={name}><span className="label">{name}</span><strong>{title}</strong></a>)}</div></>}
-function Layout(){const {pathname,hash}=useLocation();const [light,setLight]=useState(()=>{try{return localStorage.getItem('portfolio-theme')!=='dark'}catch{return true}});
- useEffect(()=>{document.documentElement.dataset.theme=light?'light':'dark';try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}},[light]);
- useEffect(()=>{const title=projects.find(p=>pathname==='/projects/'+p.slug)?.name||({'/':'Fullstack Developer','/projects':'Layihələr','/about':'Haqqımda','/contact':'Əlaqə'}[pathname]||'Portfolio');document.title=title+' · Nicat Əliyev';window.scrollTo(0,0)},[pathname]);
+  ))}<Link className="next" to={'/projects/'+next.slug}><span className="label">{t('Növbəti layihə','Next project','Следующий проект')}</span><strong>{next.name}</strong></Link></>}
+function Contact(){return <><div className="pageTitle"><p className="label">{person}</p><h1>{nav[3][1]}<em>.</em></h1></div><Form/><div className="contactList">{[['Email','nicateliyevv03@gmail.com','mailto:nicateliyevv03@gmail.com'],['LinkedIn',person,'https://www.linkedin.com/in/nicatelyv/'],['WhatsApp','+994 70 500 20 45','https://wa.me/994705002045']].map(([name,title,url])=><a href={url} key={name}><span className="label">{name}</span><strong>{title}</strong></a>)}</div></>}
+function Layout(){const {pathname,hash,search}=useLocation();const [light,setLight]=useState(()=>{try{return (localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='light'}catch{return true}});
+ useEffect(()=>{document.documentElement.dataset.theme=light?'light':'dark';},[light]);
+ useEffect(()=>{const title=projects.find(p=>pathname==='/projects/'+p.slug)?.name||(pathname==='/'?'Fullstack Developer':nav.find(n=>n[0]===pathname)?.[1]||'404');document.title=title+' · '+person;window.scrollTo(0,0)},[pathname,search]);
+ useEffect(()=>{const media=matchMedia('(prefers-color-scheme:dark)');const sync=()=>{if(!localStorage.getItem('portfolio-theme'))setLight(!media.matches)};media.addEventListener('change',sync);return ()=>media.removeEventListener('change',sync)},[]);
  const legacy=pathname==='/'&&({'#work':'/projects','#about':'/about','#contact':'/contact'}[hash]);
- return <div className="wrap"><a href="#content" className="skip">Məzmuna keç</a><PortfolioHeader key={'header-'+pathname} light={light} toggleTheme={()=>setLight(!light)}/><main id="content" key={pathname}>{legacy?<Legacy path={legacy}/>:<Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Gallery/>}/><Route path="/projects/:slug" element={<Detail/>}/><Route path="/about" element={<Biography/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<Missing/>}/></Routes>}</main><footer><Link to="/">Nicat Əliyev</Link><span>Bakı, Azərbaycan</span><Link to="/contact" className="under">Əlaqə saxla</Link></footer></div>}
+ return <div className="wrap"><a href="#content" className="skip">{t('Məzmuna keç','Skip to content','К содержанию')}</a><PortfolioHeader key={'header-'+pathname+search} light={light} toggleTheme={()=>{localStorage.setItem('portfolio-theme',light?'dark':'light');setLight(!light)}}/><main id="content" key={pathname+search}>{legacy?<Legacy path={legacy}/>:<Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Gallery/>}/><Route path="/projects/:slug" element={<Detail/>}/><Route path="/about" element={<Biography/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<Missing/>}/></Routes>}</main><footer><Link to="/">{person}</Link><span>© {new Date().getFullYear()}</span><Link to="/contact" className="under">{contact}</Link></footer></div>}
 function Legacy({path}){return <Navigate to={path} replace/>}
 export default function App(){return <BrowserRouter><Layout/></BrowserRouter>}
