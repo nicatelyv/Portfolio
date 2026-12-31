@@ -70,3 +70,4 @@
 .story .personalNote {border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
 @media(max-width:760px){.story h2{position:static}.profilePhoto:after{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.profilePhoto img{animation:none}}
+.profileHero{padding-bottom:clamp(24px,4vh,48px)}.profileCopy{position:relative;z-index:1}.profileCopy:after{content:'01 / FULLSTACK';display:block;margin-top:clamp(42px,7vh,86px);font:11px/1.5 monospace;letter-spacing:.14em;color:var(--soft)}.profilePhoto{box-shadow:0 24px 70px rgba(0,0,0,.09)}.profilePhoto img{transition:filter .5s ease}.profilePhoto:hover img{filter:saturate(1.08)}.profileBar{margin-top:0}.personalBio{max-width:38ch}.profileActions .action{min-height:48px;display:inline-flex;align-items:center;justify-content:center}.profileBar a{padding:8px 0}@media(max-width:760px){.profileCopy:after{margin-top:28px}.profilePhoto{box-shadow:0 16px 44px rgba(0,0,0,.1)}}

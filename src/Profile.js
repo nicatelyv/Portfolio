@@ -28,7 +28,7 @@ export function Introduction() {
     <div className="profileCopy">
       <p className="label introLabel"><span/>Fullstack Developer</p>
       <h1>Nicat<br/><em>Əliyev.</em></h1>
-      <p className="personalBio">Bakıda yaşayan proqramçıyam. Mağazalar üçün alış-veriş təcrübəsi, komandalar üçün iş alətləri, dostlarla oynamaq üçün brauzer oyunları hazırlayıram.</p>
+      <p className="personalBio">Bakıda yaşayan Fullstack Developerəm. Gündəlik işləri asanlaşdıran veb məhsullar qururam: dəstək komandaları üçün idarəetmə alətləri, restoranlar üçün sifariş həlləri və brauzerdə oynanan oyunlar.</p>
       <div className="profileActions">
         <Link className="action" to="/contact">Əlaqə saxla</Link>
         <Link className="under" to="/about">Haqqımda</Link>
@@ -64,9 +64,9 @@ export function Biography() {
     <section className="story">
       <h2>Fullstack Developer</h2>
       <div>
-        <p>Mənim üçün yaxşı proqram istifadəçinin işini sadələşdirir və arxa planda etibarlı işləyir. Buna görə layihəyə əvvəlcə insanların hansı işi görmək istədiyini anlamaqla başlayıram. Sonra həmin ehtiyacı aydın interfeysə, düşünülmüş məlumat axınına və dayanıqlı funksiyalara çevirirəm.</p>
-        <p>iikoSupport-da müraciətlərin, filialların və real vaxt yazışmalarının vahid platformada işləməsinə fokuslandım. iikoDesk və Arcgear kimi layihələrdə isə kataloq, məhsul seçimi və alış təcrübəsinin rahat qurulması üzərində işlədim. Oyun layihələrim mənə qarşılıqlı əlaqəni sürətli, anlaşılan və əyləncəli etməyi öyrədir.</p>
-        <p>İş prosesində interfeys, server və məlumat bazasını ayrı-ayrı hissələr kimi yox, bir məhsulun əlaqəli tərəfləri kimi düşünürəm. Məqsədim istifadəsi rahat, texniki baxımdan səliqəli və real ehtiyaca cavab verən rəqəmsal məhsullar yaratmaqdır.</p>
+        <p>Mən Nicat Əliyevəm, Bakıda yaşayan Fullstack Developer. İstifadəçinin işini asanlaşdıran veb məhsullar hazırlayıram. Layihənin əvvəlində ehtiyacı və istifadə ssenarisini aydınlaşdırıram, sonra interfeysdən API və verilənlər bazasına qədər bütöv həlli qururam.</p>
+        <p>iikoSupport layihəsində restoran əməkdaşlarının müraciət, filial və real vaxt yazışmalarını bir yerdə idarə edə bilməsi üçün platforma hazırladım. iikoDesk-də menyu və sifariş axını, Arcgear və HerEra layihələrində isə məhsul təqdimatı və onlayn alış təcrübəsi üzərində işlədim. Domino, Nerd və Durak kimi oyunlarda brauzer daxilində rahat və sürətli qarşılıqlı əlaqə qurdum.</p>
+        <p>React və Node.js ekosistemində interfeys, server məntiqi və verilənlər bazası ilə işləyirəm. Hər hissənin məhsulun bütöv təcrübəsinə necə təsir etdiyini nəzərə alıram. Mənim üçün nəticə həm istifadəsi rahat, həm də gündəlik işdə etibar edilə bilən məhsuldur.</p>
         <p className="personalNote">Yeni texnologiyaları sınamaq, şəhərdə gəzmək və oyun oynamaq boş vaxtımın sevdiyim hissələridir.</p>
       </div>
     </section>
