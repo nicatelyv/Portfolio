@@ -33,4 +33,4 @@ export const projects=original.map(p=>{
  group:t(p.group,...groups[p.group]),type:t(p.type,en,ru),description:t(p.description,eng,rus),solution:t(...solution),
  sections:az?p.sections:null,features:az?p.features:null,note:p.note&&t(p.note,'Account required. The cover is an illustration.','Для входа нужен аккаунт. На обложке иллюстрация.')};
 });
-export const featured=projects.filter(p=>!['iikosupport','iikodesk','herera'].includes(p.slug)).slice(0,6);
+export const featured=projects.filter(p=>!['iikodesk','herera'].includes(p.slug)).slice(0,6);

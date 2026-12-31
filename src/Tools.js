@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';
 import React,{useRef,useState,useEffect} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {nav,projects,t,live} from './language';
@@ -16,19 +17,20 @@ export function Tools(){
   function move(e){
    if(e.pointerType!=='mouse'||!matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
    const link=e.target.closest('a,button,select');
-   cursor.current.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%) scale('+(link?2:1)+')';
+   cursor.current.style.visibility='visible';cursor.current.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%) scale('+(link?2:1)+')';
    const a=e.target.closest('.action,.menuToggle,.theme');
    if(last&&last!==a)last.style.translate='';
    if(a){const r=a.getBoundingClientRect();a.style.translate=(e.clientX-r.left-r.width/2)*.13+'px '+(e.clientY-r.top-r.height/2)*.18+'px'}
    last=a;
   }
-  window.addEventListener('keydown',key);
+  function hide(){cursor.current.style.visibility='hidden'}
+  document.addEventListener('pointerleave',hide);window.addEventListener('blur',hide);window.addEventListener('keydown',key);
   window.addEventListener('pointermove',move);
-  return ()=>{observer.disconnect();window.removeEventListener('keydown',key);window.removeEventListener('pointermove',move)}
+  return ()=>{observer.disconnect();document.removeEventListener('pointerleave',hide);window.removeEventListener('blur',hide);window.removeEventListener('keydown',key);window.removeEventListener('pointermove',move)}
  },[pathname,queryString]);
  const search=t('Axtar','Search','Поиск');
  const rows=[...nav,...projects.map(p=>['/projects/'+p.slug,p.name])].filter(([,name])=>name.toLowerCase().includes(query.trim().toLowerCase()));
- return <><i ref={cursor} className="cursor"/><button className="find" aria-label={search} onClick={()=>box.current.showModal()}>⌕ <small>Ctrl K</small></button>
+ return <>{createPortal(<div className="cursorBounds" aria-hidden="true"><i ref={cursor} className="cursor"/></div>,document.body)}<button className="find" aria-label={search} onClick={()=>box.current.showModal()}>⌕ <small>Ctrl K</small></button>
  <dialog ref={box} className="palette" aria-label={search} onClose={()=>set('')}>
  <button className="close" onClick={()=>box.current.close()}>Esc</button>
  <input autoFocus placeholder={search} aria-label={search} value={query} onChange={e=>set(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')box.current.querySelector('a')?.click()}}/>

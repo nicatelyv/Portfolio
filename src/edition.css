@@ -3,7 +3,7 @@
 .siteHeader select{color:inherit;background:var(--bg);border:0;font:14px monospace;height:40px}
 .siteHeader nav{gap:2vw;margin-right:2vw}
 .find,.close,.peek{font-size:14px}.find{font-size:19px;padding:5px 13px}.find small{font-size:12px}
-.cursor{position:fixed;top:0;left:0;pointer-events:none;width:18px;height:18px;border:1px solid var(--soft);border-radius:50%;transform:translate(-80px);transition:transform .1s ease-out;z-index:50}
+.cursorBounds{position:fixed;inset:0;overflow:clip;pointer-events:none;z-index:50}.cursor{position:absolute;top:0;left:0;pointer-events:none;width:18px;height:18px;border:1px solid var(--soft);border-radius:50%;transform:translate(-80px);z-index:50}
 dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(92vw,520px);max-height:80svh}
 dialog::backdrop{background:#1119;backdrop-filter:blur(7px)}
 .close{float:right}.palette a{display:block;padding:12px;border-top:1px solid var(--line)}.palette a:hover,.palette a:focus{background:var(--panel)}
