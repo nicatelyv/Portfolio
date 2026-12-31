@@ -1,14 +1,14 @@
 import React,{useEffect,useState} from 'react';
 import {BrowserRouter,Navigate,Link,Routes,Route,useLocation,useParams} from 'react-router-dom';
 import {projects,t,nav,contact,person,live} from './language';
-import {Form,Device,Preview} from './Tools';
+import {Device,Preview} from './Tools';
 import PortfolioHeader from './PortfolioHeader';
 
 import './studio.css';
 import './identity.css';
 import './objects.css';
 import './navigation.css';
-import Showcase, {featuredSlugs} from './Showcase';
+import Showcase from './Showcase';
 import './exhibit.css';
 
 import Art from './Art';
@@ -20,11 +20,11 @@ function Card({p}){
  useEffect(()=>{if(hover!==1)return;const timer=setTimeout(()=>set(2),550);return ()=>clearTimeout(timer)},[hover]);
  return <article onPointerEnter={e=>{if(e.pointerType==='mouse')set(1)}} onPointerLeave={()=>set(false)}>
  <Link className="tile" to={'/projects/'+p.slug}><div className="rasterPreview"><Art project={p}/>
- {hover===2&&<iframe title={p.name} tabIndex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={live(p)}/>}</div>
+ {hover===2&&!p.desktop&&<iframe title={p.name} tabIndex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={live(p)}/>}</div>
  <div className="tiletext"><div><p className="label">{p.type}</p><h2>{p.name}</h2></div><span className="plus">↗</span></div></Link><Preview p={p}/></article>
 }
 function Home(){return <><Introduction/><h2 className="selectedTitle">{t('Seçilmiş işlər','Selected work','Избранное')}.</h2><Showcase/>
- <div className="sectionTop"><h2>{t('Digər işlər','More work','Другие работы')}</h2><Link className="under" to="/projects">{nav[1][1]} ({projects.length}) ↗</Link></div><div className="tiles homeTiles">{projects.filter(p=>!featuredSlugs.includes(p.slug)&&!['herera','iikosupport','iikodesk','space-tourism'].includes(p.slug)).slice(0,3).map(p=><Card key={p.slug} p={p}/>)}</div></>}
+ <div className="sectionTop"><h2>{t('Digər işlər','More work','Другие работы')}</h2><Link className="under" to="/projects">{nav[1][1]} ({projects.length}) ↗</Link></div><div className="tiles homeTiles">{['iiko-remote','iikodesk','electronics-store'].map(slug=>projects.find(p=>p.slug===slug)).map(p=><Card key={p.slug} p={p}/>)}</div></>}
 function Gallery(){
  const all=t('Hamısı','All','Все');
  const [group,set]=useState(all),[list,view]=useState(false);
@@ -45,7 +45,7 @@ function Detail(){const {slug}=useParams();const idx=projects.findIndex(p=>p.slu
       ))}</dl>
     </section>
   ))}<Link className="next" to={'/projects/'+next.slug}><span className="label">{t('Növbəti layihə','Next project','Следующий проект')}</span><strong>{next.name}</strong></Link></>}
-function Contact(){return <><div className="pageTitle"><p className="label">{person}</p><h1>{nav[3][1]}<em>.</em></h1></div><Form/><div className="contactList">{[['Email','nicateliyevv03@gmail.com','mailto:nicateliyevv03@gmail.com'],['LinkedIn',person,'https://www.linkedin.com/in/nicatelyv/'],['WhatsApp','+994 70 500 20 45','https://wa.me/994705002045']].map(([name,title,url])=><a href={url} key={name}><span className="label">{name}</span><strong>{title}</strong></a>)}</div></>}
+function Contact(){return <><div className="pageTitle"><p className="label">{person}</p><h1>{nav[3][1]}<em>.</em></h1></div><div className="contactList">{[['Email','nicateliyevv03@gmail.com','mailto:nicateliyevv03@gmail.com'],['LinkedIn',person,'https://www.linkedin.com/in/nicatelyv/'],['WhatsApp','+994 70 500 20 45','https://wa.me/994705002045']].map(([name,title,url])=><a href={url} key={name}><span className="label">{name}</span><strong>{title}</strong></a>)}</div></>}
 function Layout(){const {pathname,hash,search}=useLocation();const [light,setLight]=useState(()=>{try{return (localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='light'}catch{return true}});
  useEffect(()=>{document.documentElement.dataset.theme=light?'light':'dark';},[light]);
  useEffect(()=>{const title=projects.find(p=>pathname==='/projects/'+p.slug)?.name||(pathname==='/'?'Fullstack Developer':nav.find(n=>n[0]===pathname)?.[1]||'404');document.title=title+' · '+person;window.scrollTo(0,0)},[pathname,search]);

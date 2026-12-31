@@ -34,9 +34,7 @@ export function Introduction(){
    <div className="bar"><Time/>{Number.isFinite(pulse.temperature)&&<a href="https://open-meteo.com/" title="Open-Meteo">{Math.round(pulse.temperature)}°C ↗</a>}<a href={github}>GitHub ↗</a><a href="https://linkedin.com/in/nicatelyv">LinkedIn ↗</a></div>
  </section>
  <Skills/>
- <a className="activity" href={github}><strong>GitHub ↗</strong>
- {pulse.days&&<div className="heat">{pulse.days.map((n,i)=><i key={i} title={String(n)} style={{opacity:n?Math.min(.36+n*.12,1):.1}}/>)}</div>}
- <span>{pulse.days&&<>{t('28 gün','28 days','28 дней')} · {pulse.days.reduce((a,b)=>a+b,0)} {t('açıq hadisə','public events','событий')} <small>({t('son 100','latest 100','последние 100')})</small><br/></>}{pulse.repos} {t('Açıq repozitoriyalar','Public repositories','Публичные репозитории')}</span></a></>
+ </>
 }
 const icons={'React':'react','TypeScript':'typescript','Node.js':'nodedotjs','MongoDB':'mongodb','PostgreSQL':'postgresql','Next.js':'nextdotjs','Supabase':'supabase','Docker':'docker'};
 export function Skills(){

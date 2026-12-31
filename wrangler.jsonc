@@ -1,6 +1,5 @@
 {
- "name":"nicat",
- "pages_build_output_dir":"build",
- "compatibility_date":"2025-04-01",
- "kv_namespaces":[{"binding":"MESSAGES","id":"e1344deeb09d4c0eae2891125f3060a7"}]
+  "name": "nicat",
+  "pages_build_output_dir": "build",
+  "compatibility_date": "2025-04-01"
 }

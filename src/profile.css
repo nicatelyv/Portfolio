@@ -6,7 +6,7 @@
 .copy h1 span,.copy h1 em{display:block}
 .copy h1 em{font-family:Georgia,serif;font-weight:400}
 .lead,.bio p{color:var(--soft);max-width:42ch;font-size:clamp(16px,1.3vw,21px);line-height:1.6;text-wrap:pretty}
-.actions,.bar,.activity{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.actions,.bar{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .actions{margin-top:26px}.actions .action{margin:0;padding:14px 26px}
 .portrait{height:clamp(460px,70svh,880px);position:relative;overflow:hidden;border-radius:16px;transition:transform .5s}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:52% 38%;filter:grayscale(1);transition:filter 1s}
@@ -14,7 +14,7 @@
 .portrait svg{position:absolute;bottom:6%;left:9%;width:42%;stroke:white;stroke-width:2.2;stroke-linecap:round;fill:none;transform:rotate(-9deg);stroke-dasharray:1}
 .bar{grid-column:1/-1;padding:20px 0;border-block:1px solid var(--line);font-size:14px}
 .bar span{font:14px monospace}.bar a:nth-last-child(2){margin-left:auto}
-.skills{display:grid;grid-template-columns:50% 50%;align-items:center;padding:8vw 0}
+.skills{margin-bottom:3vw;display:grid;grid-template-columns:50% 50%;align-items:center;padding:8vw 0}
 .skills h2,.selectedTitle,.bio h2{font-size:clamp(32px,5vw,80px);letter-spacing:-.065em;margin:18px 0 32px}
 .choices,.related{display:flex;flex-wrap:wrap;gap:8px}
 .choices button,.peek,.find,.close{background:none;border:1px solid var(--line);padding:9px 15px;border-radius:28px}
@@ -28,9 +28,6 @@
 .orbit strong{font:italic 7cqw Georgia;letter-spacing:-.06em}
 .orbit button{position:absolute;--a:calc(var(--spin) + var(--angle));transform:translate3d(calc(39cqw * cos(var(--a))),calc(28cqw * sin(var(--a))),calc(18cqw * sin(var(--a))));width:clamp(42px,13cqw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:var(--bg);box-shadow:0 10px 25px #0001;display:grid;place-items:center}
 .orbit button[aria-pressed=true]{border-color:var(--ink)}.orbit img{width:64%;filter:invert(1)}[data-theme=light] .orbit img{filter:none}
-.activity{border-block:1px solid var(--line);padding:28px 0;justify-content:space-between;margin-bottom:8vw}
-.activity strong{font-size:1.65rem;letter-spacing:-.06em}.activity span{color:var(--soft);font-size:14px}
-.heat{display:flex;gap:4px;flex:1;max-width:530px}.heat i{flex:1;background:var(--ink);aspect-ratio:1;border-radius:2px}
 .bio{display:grid;grid-template-columns:32% 1fr;gap:8%;padding:3vw 0 7vw}
 .bio img{width:100%;border-radius:12px;filter:grayscale(1);aspect-ratio:.85;object-fit:cover}
 .bio h2{font-size:clamp(30px,3.7vw,58px);margin-top:0;max-width:24ch}.bio p{max-width:58ch;margin-bottom:20px}

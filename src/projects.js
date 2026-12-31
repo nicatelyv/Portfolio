@@ -58,6 +58,13 @@ export const projects = [
     note: 'Daxili panelə giriş üçün hesab tələb olunur. Üz qabığı layihə üçün hazırlanmış illüstrasiyadır.'
   },
   {
+    slug:'iiko-remote',name:'iiko Remote',desktop:true,group:'Sistemlər',type:'Windows üçün uzaqdan idarəetmə',
+    image:'/remote.svg',width:1200,height:675,stack:['C#','.NET','Windows 10 / 11'],
+    description:'Texniki dəstək əməkdaşı icazəli Windows kompüterinə qoşula, ekranı görə və siçanla klaviaturanı uzaqdan idarə edə bilir.',
+    features:['Cihaz nömrəsi ilə qoşulma','Parolla giriş','Paralel sessiyalar'],
+    note:'Şəkil tətbiqin iş prinsipini göstərən illüstrasiyadır.'
+  },
+  {
     slug: 'arcgear', name: 'Arc Gear', group: 'Veb-saytlar',
     type: 'Kompüter və oyun aksesuarları',
     image: arcgear, width: 1440, height: 810, url: 'https://arcgear.pages.dev/',

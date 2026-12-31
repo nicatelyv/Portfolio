@@ -42,7 +42,22 @@ export default function PortfolioHeader({ light, toggleTheme }) {
       {sections.map(([url,title]) => <NavLink key={url} end={url==='/'} to={url} onClick={() => setOpen(false)}>{title}</NavLink>)}
     </nav>
     <Tools/>
-    <select aria-label="Language" value={language} onChange={e=>{localStorage.setItem('language',e.target.value);window.location.reload()}}>{['az','en','ru'].map(l=><option value={l} key={l}>{l.toUpperCase()}</option>)}</select>
+    <Languages/>
     <button className="theme" aria-label={light?t('Tünd','Dark','Тёмная'):t('Açıq','Light','Светлая')} onClick={toggleTheme}>◐</button>
   </header>;
+}
+
+function Languages(){
+ const root=useRef(null);
+ const [open,set]=useState(false);
+ useEffect(()=>{
+  if(!open)return;
+  function close(e){if(!root.current.contains(e.target))set(false)}
+  document.addEventListener('pointerdown',close);
+  return ()=>document.removeEventListener('pointerdown',close);
+ },[open]);
+ return <div ref={root} className="languages" onBlur={e=>{if(e.relatedTarget&&!root.current.contains(e.relatedTarget))set(false)}} onKeyDown={e=>{if(e.key==='Escape'){set(false);root.current.firstChild.focus()}}}>
+ <button aria-expanded={open} aria-label={t('Dil seç','Language','Язык')} onClick={()=>set(!open)}>{language.toUpperCase()}<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" fill="none" strokeWidth="1.5"/></svg></button>
+ {open&&<div>{[['az','Azərbaycan dili'],['en','English'],['ru','Русский']].map(([id,name])=><button key={id} lang={id} aria-pressed={language===id} onClick={()=>{set(false);if(language!==id){localStorage.setItem('language',id);window.location.reload()}}}>{name}{language===id?' ✓':''}</button>)}</div>}
+ </div>
 }
