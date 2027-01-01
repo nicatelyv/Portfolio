@@ -24,8 +24,8 @@ const storeTools = {
 
 export const projects = [
   {
-    slug: 'iikosupport',
-    name: 'iikoSupport',
+    slug: 'support-crm',
+    name: 'Support CRM',
     type: 'Restoranlar üçün dəstək platforması',
     group: 'Sistemlər',
     url: 'https://iikosupport.vercel.app/',
@@ -58,7 +58,7 @@ export const projects = [
     note: 'Daxili panelə giriş üçün hesab tələb olunur. Üz qabığı layihə üçün hazırlanmış illüstrasiyadır.'
   },
   {
-    slug:'iiko-remote',name:'iiko Remote',desktop:true,group:'Sistemlər',type:'Windows üçün uzaqdan idarəetmə',
+    slug:'remote-desk',name:'Remote Desk',desktop:true,group:'Sistemlər',type:'Windows üçün uzaqdan idarəetmə',
     image:'/remote.svg',width:1200,height:675,stack:['C#','.NET','Windows 10 / 11'],
     description:'Texniki dəstək əməkdaşı icazəli Windows kompüterinə qoşula, ekranı görə və siçanla klaviaturanı uzaqdan idarə edə bilir.',
     features:['Cihaz nömrəsi ilə qoşulma','Parolla giriş','Paralel sessiyalar'],
@@ -102,7 +102,7 @@ export const projects = [
       storeTools
     ]
   },
- {slug:'iikodesk',stack:["React","Express","PostgreSQL"],name:'iikoDesk',group:'Sistemlər',type:'Restoran əməliyyatları',art:'desk',description:'Restoran əməkdaşları üçün iş masası. Menyu kataloqları, qaimələr və iiko serverləri ilə bağlı əməliyyatlar eyni paneldə toplanır.',features:['Menyu idxalı','Qaimələr','iiko serverləri'],url:'https://iikodesk.onrender.com/'},
+ {slug:'menu-desk',stack:["React","Express","PostgreSQL"],name:'Menu Desk',group:'Sistemlər',type:'Restoran əməliyyatları',art:'desk',description:'Restoran əməkdaşları üçün iş masası. Menyu kataloqları, qaimələr və serverlər ilə bağlı əməliyyatlar eyni paneldə toplanır.',features:['Menyu idxalı','Qaimələr','serverlər'],url:'https://iikodesk.onrender.com/'},
  {slug:'dominobaku',stack:["React"],name:'Domino',group:'Oyunlar',type:'Çoxoyunçulu brauzer oyunu',image:domino,width:1200,height:630,description:'Klassik 101 və Telefon 365 dominonu brauzerə gətirən oyun. Dostlarını otağa dəvət et və ya kompüterlə oyna.',features:['Klassik 101','Telefon 365','Oyun otaqları'],host:'dominobaku'},
   {
     slug: 'nerd', name: 'Nərd', group: 'Oyunlar', type: 'Azərbaycan uzun nərdi',

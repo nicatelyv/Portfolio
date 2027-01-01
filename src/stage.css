@@ -8,7 +8,7 @@
 .stage-dominobaku,.stage-durak {--studio:#446b5c}
 .stage-nerd {--studio:#a88261}
 .stage-electronics-store {--studio:#96a8bd}
-.stage-iikodesk {--studio:#99ada7}
+.stage-menu-desk {--studio:#99ada7}
 .projectStage:has(.model.loaded)::before {
   content:'';
   position:absolute;

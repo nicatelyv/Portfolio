@@ -38,7 +38,7 @@ function dashboard() {
     ctx.fillRect(0,0,315,720);
     ctx.fillStyle='white';
     ctx.font='bold 46px Arial';
-    ctx.fillText('iikoDesk',40,87);
+    ctx.fillText('Menu Desk',40,87);
     ctx.font='30px Arial';
     ['Menyu','Qaimələr','Serverlər'].forEach((label,i)=>ctx.fillText(label,40,210+i*84));
     ctx.fillStyle='#172c25';
@@ -175,7 +175,7 @@ export function mountScene(canvas,project,ready,fail) {
   }else if(project.slug==='durak'){
     cards(model);
     show();
-  }else if(project.slug==='iikodesk')show(dashboard());
+  }else if(project.slug==='menu-desk')show(dashboard());
   else new TextureLoader().load(project.image,show,undefined,fail);
   const size=new ResizeObserver(resize);
   size.observe(canvas);

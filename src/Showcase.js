@@ -33,7 +33,7 @@ export default function Showcase() {
       </div>
       <div className="exhibitCaption" key={project.slug}>
         <div aria-live="polite" aria-atomic="true">
-          <p className="label">{project.type}</p>
+          <p className="label">{project.type} · {project.year}</p>
           <h2>{project.name}</h2>
           <p>{project.description}</p>
         </div>

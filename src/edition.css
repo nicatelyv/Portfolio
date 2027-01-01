@@ -43,3 +43,5 @@ a.peek{display:inline-block}
 .languages [aria-expanded=true] svg{transform:rotate(180deg)}
 @media(max-width:960px){.find kbd{display:none}.siteHeader .find{padding:0;width:36px}.find svg{margin:0}.languages>button{padding:0 7px}}
 @media(max-width:365px){.siteHeader{gap:4px;padding:0 6px}.siteHeader .wordmark{font-size:13px}}
+
+.rows article{flex-wrap:wrap}.rows .tile{flex-basis:48%}.bio h2{font-size:clamp(26px,3vw,46px);max-width:31ch;line-height:1.14}
