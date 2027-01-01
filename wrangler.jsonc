@@ -1,5 +1,11 @@
 {
   "name": "nicat",
   "pages_build_output_dir": "build",
-  "compatibility_date": "2025-04-01"
+  "compatibility_date": "2025-04-01",
+  "kv_namespaces": [
+    {
+      "binding": "RELEASES",
+      "id": "c802df5f6f6941dd8f8d88175376fbe1"
+    }
+  ]
 }

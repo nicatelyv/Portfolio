@@ -3,13 +3,13 @@ import herera from './img/herera.png';
 import nerd from './img/nerd.png';
 import cover from './img/iiko-cover.jpg';
 import domino from './img/domino-preview.jpg';
-import swiss from './img/mock1.png';
-import electronics from './img/mock2.png';
-import todo from './img/mock3.png';
+import swiss from './img/swissdelight.jpg';
+import electronics from './img/electronicsstore.jpg';
+import todo from './img/todo-nijat.jpg';
 import space from './img/mock4.png';
-import notes from './img/mock5.png';
+import notes from './img/ideapad.jpg';
 import gray from './img/mock7.png';
-import tic from './img/mock8.png';
+import tic from './img/tictactoe-nijat.jpg';
 
 const storeTools = {
   title: 'Texnologiyalar və alətlər',
@@ -112,11 +112,11 @@ export const projects = [
     stack: ['React', 'Node.js', 'Vercel Blob']
   },
  {slug:'durak',name:'Durak',group:'Oyunlar',type:'Kart oyunu',art:'cards',description:'Durak kart oyununun brauzer versiyası. Oyunu birbaşa Vercel üzərindən aça bilərsən.',host:'durak-game-nijat'},
- {slug:'electronics-store',name:'Electronics Store',group:'Veb-saytlar',type:'Elektronika mağazası',image:electronics,width:1920,height:1080,description:'Elektronika məhsullarını araşdırmaq üçün onlayn mağaza vitrini.',host:'electronicsstore'},
- {slug:'swiss-delight',name:'Swiss Delight',group:'Veb-saytlar',type:'Şirniyyat vitrini',image:swiss,width:1902,height:1080,description:'Şokolad və tort mağazası üçün fotoqrafiya və məhsul təqdimatı üzərində qurulmuş veb-vitrin.',host:'swissdelight'},
- {slug:'tic-tac-toe',name:'Tic Tac Toe',group:'Oyunlar',type:'Məntiq oyunu',image:tic,width:1920,height:1071,description:'Üç işarəni bir sıraya düzmək üçün klassik X və O brauzer oyunu.',host:'tic-tac-toe-nicatelyv'},
- {slug:'idea-pad',stack:["React","Redux"],name:'Idea Pad',group:'Tətbiqlər',type:'Qeyd dəftəri',image:notes,width:1920,height:1080,description:'Fikirləri və gündəlik qeydləri toplamaq üçün React və Redux ilə yazılmış tətbiq.',host:'ideapad'},
- {slug:'to-do',stack:["React"],name:'To Do',group:'Tətbiqlər',type:'Tapşırıq siyahısı',image:todo,width:1280,height:720,description:'Gündəlik tapşırıqları siyahıda saxlamaq üçün React tətbiqi.',host:'todo-nijat'},
+ {slug:'electronics-store',name:'Electronics Store',group:'Veb-saytlar',type:'Elektronika mağazası',image:electronics,width:1440,height:810,description:'Elektronika məhsullarını araşdırmaq üçün onlayn mağaza vitrini.',host:'electronicsstore'},
+ {slug:'swiss-delight',name:'Swiss Delight',group:'Veb-saytlar',type:'Şirniyyat vitrini',image:swiss,width:1440,height:810,description:'Şokolad və tort mağazası üçün fotoqrafiya və məhsul təqdimatı üzərində qurulmuş veb-vitrin.',host:'swissdelight'},
+ {slug:'tic-tac-toe',name:'Tic Tac Toe',group:'Oyunlar',type:'Məntiq oyunu',image:tic,width:1440,height:810,description:'İki nəfərlə və ya kompüterə qarşı oynanan X və O oyunu. Hesab hər raunddan sonra yenilənir.',host:'tictactoe-nijat'},
+ {slug:'idea-pad',stack:["React","Redux"],name:'Idea Pad',group:'Tətbiqlər',type:'Qeyd dəftəri',image:notes,width:1440,height:810,description:'Qeydləri yaratmaq, axtarmaq və vacib qeydləri yuxarıda saxlamaq üçün tətbiq.',host:'ideapad'},
+ {slug:'to-do',stack:["React"],name:'To Do',group:'Tətbiqlər',type:'Tapşırıq siyahısı',image:todo,width:1440,height:810,description:'Tapşırıqları vacibliyinə və tamamlanma vəziyyətinə görə süzmək üçün gündəlik iş siyahısı.',host:'todo-nijat'},
  {slug:'grayscale',name:'Grayscale',group:'Veb-saytlar',type:'Veb-dizayn şablonu',image:gray,width:1899,height:1080,description:'Monoxrom rəng palitrası üzərində qurulmuş təqdimat saytı.',host:'grayscale-nicatelyv'},
  {slug:'space-tourism',stack:["React"],name:'Space Tourism',group:'Veb-saytlar',type:'İnteraktiv səyahət saytı',image:space,width:1920,height:1080,description:'Kosmik turizm mövzusunda React saytı. Səyahət istiqamətləri, heyət və uçuş texnologiyaları üçün ayrı bölmələr hazırlamışam.',host:'spacetourism-nijat'},
 ];
