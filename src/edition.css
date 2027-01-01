@@ -45,3 +45,5 @@ a.peek{display:inline-block}
 @media(max-width:365px){.siteHeader{gap:4px;padding:0 6px}.siteHeader .wordmark{font-size:13px}}
 
 .rows article{flex-wrap:wrap}.rows .tile{flex-basis:48%}.bio h2{font-size:clamp(26px,3vw,46px);max-width:31ch;line-height:1.14}
+
+.demoHover{position:absolute;inset:0;pointer-events:none}.demoShot{display:block;clear:both;margin-top:16px}.demoShot img{display:block;width:100%;max-height:70svh;object-fit:contain;cursor:zoom-in}.preview:has(.demoShot){padding:clamp(12px,2vw,22px)}

@@ -20,7 +20,8 @@ function Card({p}){
  useEffect(()=>{if(hover!==1)return;const timer=setTimeout(()=>set(2),550);return ()=>clearTimeout(timer)},[hover]);
  return <article onPointerEnter={e=>{if(e.pointerType==='mouse')set(1)}} onPointerLeave={()=>set(false)}>
  <Link className="tile" to={'/projects/'+p.slug}><div className="rasterPreview"><Art project={p}/>
- {hover===2&&!p.desktop&&<iframe title={p.name} tabIndex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={live(p)}/>}</div>
+ {hover===2&&p.previewImage&&<img className="demoHover" src={p.previewImage} alt=""/>}
+ {hover===2&&!p.previewImage&&!p.desktop&&<iframe title={p.name} tabIndex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={live(p)}/>}</div>
  <div className="tiletext"><div><p className="label">{p.type} · {p.year}</p><h2>{p.name}</h2></div><span className="plus">↗</span></div></Link><Preview p={p}/>{p.desktop&&<a className="peek" style={{marginInlineStart:6}} href="/remote-desk-setup.exe" download>{t('Yüklə','Download','Скачать')} ↓</a>}</article>
 }
 function Home(){return <><Introduction/><h2 className="selectedTitle">{t('Seçilmiş işlər','Selected work','Избранное')}.</h2><Showcase/>

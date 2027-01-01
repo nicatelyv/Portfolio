@@ -38,8 +38,8 @@ export function Preview({p}){
  if(p.desktop)return <a className="peek" href={p.image} target="_blank" rel="noreferrer">{label} ⤢</a>;
  return <><button className="peek" onClick={()=>{set(true);ref.current.showModal()}}>{label} ⤢</button>
  <dialog className="preview" ref={ref} onClose={()=>set(false)} aria-label={p.name}>
- <button className="close" onClick={()=>ref.current.close()}>✕</button><a className="under" href={live(p)} target="_blank" rel="noreferrer">{p.name} ↗</a>
- {active&&<iframe title={p.name} src={live(p)} sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer"/>}
+ <button className="close" onClick={()=>ref.current.close()}>✕</button><a className="under" href={p.demo||live(p)} target="_blank" rel="noreferrer">{p.demo?t('Canlı demonu aç','Open live demo','Открыть демо'):p.name} ↗</a>
+ {p.previewImage?<a className="demoShot" href={p.previewImage} target="_blank" rel="noreferrer"><img src={p.previewImage} alt={p.name+" · Demo"}/></a>:active&&<iframe title={p.name} src={live(p)} sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer"/>}
  </dialog></>
 }
 export function Device({p}){

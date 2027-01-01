@@ -24,7 +24,7 @@ const storeTools = {
 
 export const projects = [
   {
-    slug: 'support-crm',
+    slug: 'support-crm', previewImage:'/support-demo.jpg', demo:'https://iikosupport.vercel.app/demo/',
     name: 'Support CRM',
     type: 'Restoranlar üçün dəstək platforması',
     group: 'Sistemlər',
