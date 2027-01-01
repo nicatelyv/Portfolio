@@ -21,8 +21,6 @@ const cases={
  'tic-tac-toe':['Strategy game','Логическая игра','Line up three matching marks to win.','Соберите три знака в ряд.','Raundu yenidən başlatmaq və ümumi hesabı sıfırlamaq üçün ayrı düymələr hazırladım.','Players can restart a round or reset the entire score.','Можно начать раунд заново или сбросить общий счёт.'],
  'idea-pad':['Notebook','Заметки','Capture everyday ideas in React and Redux.','Заметки на React и Redux.','Qeydi redaktə etmək və silmək üçün düymələri hər qeydin yanında yerləşdirdim.','Each note has its own edit and delete controls.','Редактирование и удаление доступны рядом с каждой заметкой.'],
  'to-do':['Task manager','Список дел','A React app for everyday tasks.','Приложение для повседневных задач на React.','Yeni tapşırığı siyahının üstündən əlavə etmək olur. Yazarkən əvvəlki işlər də görünür.','The input stays above the list so existing tasks remain visible.','Поле ввода над списком позволяет видеть предыдущие задачи.'],
- grayscale:['Landing page','Промосайт','A monochrome landing page.','Монохромная страница.','Dağ mənzərəsinin üzərində başlığın oxunması üçün fotonu tündləşdirdim.','A darkened landscape keeps the heading legible.','Затемнение пейзажа помогает прочитать заголовок.'],
- 'space-tourism':['Interactive travel','Космические путешествия','Explore destinations, crew and technology in React.','Направления, экипаж и технологии в приложении на React.','Hər istiqamətdə məsafəni və səyahət müddətini eyni yerdə göstərdim ki, onları müqayisə etmək asan olsun.','Distance and travel time stay in place as destinations change.','Расстояние и время пути остаются на одном месте при смене направления.']
 };
 const stores=['React','TypeScript','Next.js','PostgreSQL','Supabase','Tailwind CSS','NestJS','Prisma','Docker'];
 const stacks={arcgear:stores,herera:stores,'support-crm':['React','Vite','Node.js','Express','MongoDB','Socket.IO','SCSS','JWT','Google','i18next','ExcelJS']};
@@ -30,7 +28,7 @@ const groups={'Oyunlar':['Games','Игры'],'Veb-saytlar':['Websites','Сайт
 const years={
  'support-crm':2026,'remote-desk':2026,'menu-desk':2026,arcgear:2026,herera:2026,
  dominobaku:2026,nerd:2026,durak:2025,'electronics-store':2024,'swiss-delight':2023,
- 'tic-tac-toe':2023,'idea-pad':2024,'to-do':2024,grayscale:2023,'space-tourism':2024
+ 'tic-tac-toe':2023,'idea-pad':2024,'to-do':2024
 };
 export const projects=original.map(p=>{
  const [en,ru,eng,rus,...solution]=cases[p.slug];
