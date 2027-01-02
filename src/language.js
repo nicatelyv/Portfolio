@@ -8,6 +8,13 @@ export const contact=t('Əlaqə saxla','Get in touch','Связаться');
 export const person=t('Nicat Əliyev','Nijat Aliyev','Ниджат Алиев');
 export const live=p=>p.url||'https://'+p.host+'.vercel.app/';
 const cases={
+ glide:['Dynamic Island for Windows','Dynamic Island для Windows',
+ 'Glide sits at the top of the desktop. Control music, start a focus session or switch workspaces with QuickSpace without leaving your window.',
+ 'Glide расположен у верхнего края экрана. Управляйте музыкой, запускайте таймер фокусировки и переключайте рабочие пространства QuickSpace, не покидая текущее окно.',
+ 'Panel istifadə edilməyəndə kiçik nöqtəyə çevrilir. Fokus rejimi yalnız bildiriş səslərini susdurur, musiqi davam edir. Köçürmə tarixçəsini istəyə görə aktivləşdirmək olur və tətbiq bağlananda tarixçə silinir.',
+ 'The panel shrinks to a dot when idle. Focus silences notification sounds while music keeps playing. Clipboard history is optional and clears on exit.',
+ 'Без активности панель сворачивается в точку. Режим фокусировки отключает звуки уведомлений, оставляя музыку включённой. История буфера обмена включается по желанию и очищается при выходе.'],
+
  'remote-desk':['Windows remote desktop','Удалённый доступ для Windows','Support staff can view and control an authorised Windows computer with a mouse and keyboard.','Специалист поддержки может с разрешения подключиться к компьютеру Windows и управлять мышью и клавиатурой.','Hər kompüterə qısa nömrə verilir. Hər bağlantı ayrıca pəncərədə açılır, beləliklə bir neçə kassaya eyni vaxtda dəstək göstərmək olur.','A short device ID identifies each computer. Independent session windows let one operator support multiple terminals.','У каждого компьютера свой короткий номер. Отдельные окна сеансов позволяют помогать сразу нескольким кассам.'],
  'support-crm':['Restaurant support','Поддержка ресторанов','Staff submit requests and follow their progress. Agents assign tickets by branch, chat in real time and export reports.','Сотрудники отслеживают заявки. Поддержка распределяет их по филиалам, отвечает в чате и выгружает отчёты.','Müraciətin kimdə olduğunu görmək üçün sorğuda statusu, məsul şəxsi və yazışmanı birləşdirdim.','Each ticket keeps its owner, status and conversation together.','Статус, исполнитель и переписка собраны в одной заявке.'],
  arcgear:['Gaming accessories','Игровые аксессуары','A shop for keyboards, mice and headsets with model, price and availability filters.','Магазин клавиатур, мышей и гарнитур с фильтрами по модели, цене и наличию.','Filtrləri məhsul variantına tətbiq etdim. Seçilmiş rəng bitibsə, başqa rəngin qalığı alıcını çaşdırmır.','Filters match an exact variant so another colour cannot make a sold-out option appear available.','Фильтры учитывают остаток конкретного цвета и модели.'],
@@ -26,7 +33,7 @@ const stores=['React','TypeScript','Next.js','PostgreSQL','Supabase','Tailwind C
 const stacks={arcgear:stores,herera:stores,'support-crm':['React','Vite','Node.js','Express','MongoDB','Socket.IO','SCSS','JWT','Google','i18next','ExcelJS']};
 const groups={'Oyunlar':['Games','Игры'],'Veb-saytlar':['Websites','Сайты'],'Sistemlər':['Systems','Системы'],'Tətbiqlər':['Apps','Приложения']};
 const years={
- 'support-crm':2026,'remote-desk':2026,'menu-desk':2026,arcgear:2026,herera:2026,
+ glide:2027,'support-crm':2026,'remote-desk':2026,'menu-desk':2026,arcgear:2026,herera:2026,
  dominobaku:2026,nerd:2026,durak:2025,'electronics-store':2024,'swiss-delight':2023,
  'tic-tac-toe':2023,'idea-pad':2024,'to-do':2024
 };
@@ -35,6 +42,6 @@ export const projects=original.map(p=>{
  const az=language==='az';
  return {...p,year:years[p.slug],name:p.slug==='nerd'?t('Nərd','Backgammon','Нарды'):p.name,stack:stacks[p.slug]||p.stack||[],
  group:t(p.group,...groups[p.group]),type:t(p.type,en,ru),description:t(p.description,eng,rus),solution:t(...solution),
- sections:az?p.sections:null,features:az?p.features:null,note:p.desktop?t(p.note,'Concept illustration.','Иллюстрация принципа работы.'):p.note&&t(p.note,'Account required. The cover is an illustration.','Для входа нужен аккаунт. На обложке иллюстрация.')};
+ sections:az?p.sections:null,features:az?p.features:null,note:p.slug==='remote-desk'?t(p.note,'Concept illustration.','Иллюстрация принципа работы.'):p.note&&t(p.note,'Account required. The cover is an illustration.','Для входа нужен аккаунт. На обложке иллюстрация.')};
 });
-export const featured=projects.filter(p=>!['remote-desk','menu-desk','herera','electronics-store'].includes(p.slug)).slice(0,5);
+export const featured=projects.filter(p=>!['glide','remote-desk','menu-desk','herera','electronics-store'].includes(p.slug)).slice(0,5);

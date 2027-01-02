@@ -47,3 +47,9 @@ a.peek{display:inline-block}
 .rows article{flex-wrap:wrap}.rows .tile{flex-basis:48%}.bio h2{font-size:clamp(26px,3vw,46px);max-width:31ch;line-height:1.14}
 
 .demoHover{position:absolute;inset:0;pointer-events:none}.demoShot{display:block;clear:both;margin-top:16px}.demoShot img{display:block;width:100%;max-height:70svh;object-fit:contain;cursor:zoom-in}.preview:has(.demoShot){padding:clamp(12px,2vw,22px)}
+
+.glideCover{display:grid;place-items:center;aspect-ratio:16/9;background:radial-gradient(ellipse at 88% 10%,#81dfda,transparent 62%),linear-gradient(130deg,#3e396a,#b29be6 55%,#475785);overflow:hidden;border-radius:12px}
+.glideCover img{display:block;width:min(63%,534px);height:auto;filter:drop-shadow(0 10px 16px #18123755)}
+.homeTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.homeTiles article:last-child{grid-column:auto}
+@media(max-width:600px){.homeTiles{grid-template-columns:1fr}}

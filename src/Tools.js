@@ -43,6 +43,7 @@ export function Preview({p}){
  </dialog></>
 }
 export function Device({p}){
+ if(p.slug==='glide')return <Art project={p}/>;
  if(p.desktop)return <img className="desktopArt" src={p.image} alt={p.name}/>;
  return <div className="devices"><div className="mac"><Art project={p}/></div><div className="phone"><Art project={p}/></div></div>
 }
